@@ -1,4 +1,3 @@
-#ifdef HEAP_BUDDY
 #ifndef CORE_BHEAP_H
 #define CORE_BHEAP_H
 
@@ -64,5 +63,4 @@ size_t heap_walk(heap_block_visitor fn, void *ctx);
 int cmd_heap_hc_fn(const struct cmd_args *a);
 int cmd_bheap_info_fn(const struct cmd_args *a);   /* buddy only: free blocks per order, large chunks */
 
-#endif
 #endif
