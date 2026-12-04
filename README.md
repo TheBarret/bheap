@@ -6,7 +6,7 @@ no nodes, no per-block headers, no pointer chasing. The address *is* the path.
 
 ## The idea
 
-A chunk is a power-of-two region, `2^N` bytes. An order-`k` block is `2^k` min-blocks 
+A chunk is a power-of-two region, `2^N` bytes. An order-`k` block is `2^k` min-blocks  
 (`HEAP_MIN_BLOCK_SIZE`, 16 B by default).  
 
 The tree is never materialised:  
