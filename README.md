@@ -26,13 +26,13 @@ Freeing is the reverse, set the bit, XOR the buddy index, merge upward by trunca
 | **Slab** | Per-slab freelist + object cache | Pop from slab freelist | Never (objects fixed-size) |
 | **dlmalloc / jemalloc** | Tree of free chunks (bins) | Best-fit / segregated fit | Tree surgery |
 | **Buddy (classic)** | Per-order free lists or bitmaps | First fit at smallest sufficient order | XOR-buddy, O(log N) |
-| **trheap** | Per-order bitmaps, **no headers**, **implicit trie** | Bitmap scan per order + implicit descent | XOR-buddy, O(log N), no bookkeeping |
+| **bheap** | Per-order bitmaps, **no headers**, **implicit trie** | Bitmap scan per order + implicit descent | XOR-buddy, O(log N), no bookkeeping |
 
 > **there is no tree structure, only a tree-shaped addressing convention.**
 > The buddy relation `i ^ 1` and the parent relation `i >> 1` are the only "traversal",
 > they're bit operations on the index, not pointer dereferences.
 > Every internal node in a materialised buddy trie is *just the union of its two children*;
-> trheap never stores that union. The bitmap at each order, plus the address arithmetic, is the whole structure.
+> bheap never stores that union. The bitmap at each order, plus the address arithmetic, is the whole structure.
 
 ## Pros
 
@@ -77,7 +77,7 @@ Freeing is the reverse, set the bit, XOR the buddy index, merge upward by trunca
   No `b->free` bit to check; a per-min-block `order_tab` byte carries the ownership. One byte per 16 B = 6% overhead. Works, but not free.  
 
 - **Semantic drift from first-fit.**
-  Alignment becomes `2^k`, shrink window widens, diagnostic vocabulary differs. Each is small (the sum is why trheap was shelved for now).  
+  Alignment becomes `2^k`, shrink window widens, diagnostic vocabulary differs. Each is small (the sum is why bheap was shelved for now).  
 
 ---
 
